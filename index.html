@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Online Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="module" src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">MediaPro</h1>
+            <ul class="flex space-x-6 font-medium" id="category-menu"></ul>
+        </div>
+    </nav>
+
+    <header class="bg-indigo-900 text-white py-16 text-center">
+        <h2 class="text-4xl font-bold mb-2">Hệ thống Media Trực Tuyến</h2>
+        <p class="opacity-80">Đăng tải, lưu trữ và chia sẻ video/âm nhạc vĩnh viễn</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <section class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+            <h3 class="text-xl font-bold mb-4">Đăng nội dung mới</h3>
+            <form id="upload-form" class="space-y-4">
+                <input type="text" id="title" placeholder="Tiêu đề" class="w-full p-2 border rounded" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <select id="type" class="p-2 border rounded">
+                        <option value="Video">Video</option>
+                        <option value="Nhạc">Âm nhạc</option>
+                    </select>
+                    <input type="file" id="file" class="text-sm" required accept="video/*,audio/*">
+                </div>
+                <textarea id="desc" placeholder="Mô tả" class="w-full p-2 border rounded"></textarea>
+                <button type="submit" id="btn-submit" class="w-full bg-indigo-600 text-white py-2 rounded font-bold hover:bg-indigo-700">Tải lên Cloud</button>
+                <div id="progress-bar" class="hidden w-full bg-gray-200 h-2 rounded mt-2">
+                    <div id="progress-inner" class="bg-green-500 h-2 rounded w-0 transition-all"></div>
+                </div>
+            </form>
+        </section>
+
+        <aside class="space-y-6">
+            <div id="qrcode-box" class="bg-white p-6 rounded-xl shadow-md text-center">
+                <h4 class="font-bold mb-4">Quét để xem trên mobile</h4>
+                <div id="qrcode" class="flex justify-center mb-2"></div>
+                <button onclick="window.downloadQR()" class="text-blue-600 text-sm">Tải mã QR</button>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-3">
+            <h3 class="text-2xl font-bold mb-6">Khám phá nội dung</h3>
+            <div id="media-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                </div>
+        </section>
+    </main>
+
+    <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 class="font-bold mb-4">Chỉnh sửa thông tin</h3>
+            <input type="text" id="edit-title" class="w-full p-2 border mb-2">
+            <textarea id="edit-desc" class="w-full p-2 border mb-4"></textarea>
+            <div class="flex justify-end space-x-2">
+                <button onclick="closeEdit()" class="px-4 py-2 border rounded">Hủy</button>
+                <button id="save-edit" class="px-4 py-2 bg-indigo-600 text-white rounded">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
